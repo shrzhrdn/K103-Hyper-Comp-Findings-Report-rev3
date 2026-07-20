@@ -1,0 +1,6 @@
+{
+  "name": "K103 Hypercompressor Findings Report",
+  "description": "A professional digital inspection report tool to capture serial numbers, seal ring conditions, and high-resolution findings for hypercompressor packing cups.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
