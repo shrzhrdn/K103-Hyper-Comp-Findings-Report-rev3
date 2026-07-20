@@ -133,6 +133,9 @@ export default function App() {
   const progressPercent = Math.round((completedCount / totalCupsCount) * 100);
 
   const activeFinding = findings.find(f => f.cupId === activeTabId) || findings[0];
+  const activeIndex = findings.findIndex(f => f.cupId === activeFinding.cupId);
+  const nextCup = activeIndex !== -1 && activeIndex < findings.length - 1 ? findings[activeIndex + 1] : null;
+  const isCurrentCupComplete = isCupComplete(activeFinding);
 
   const handleFindingChange = (updated: PackingCupFinding) => {
     setFindings(prev => prev.map(f => f.cupId === updated.cupId ? updated : f));
@@ -368,18 +371,34 @@ export default function App() {
                 />
 
                 {/* Bottom Actions Row */}
-                <div className="flex justify-between items-center bg-slate-100 border border-slate-200 p-4 rounded-xl">
-                  <div className="text-xs text-slate-500 font-medium">
+                <div className="flex flex-col sm:flex-row justify-between items-center bg-slate-100 border border-slate-200 p-4 rounded-xl gap-4">
+                  <div className="text-xs text-slate-500 font-medium text-center sm:text-left">
                     Please ensure all required items (Serial, Condition, 2+ Ring Photos, 2 Surface Photos) are logged.
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => setViewMode('report')}
-                    className="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded font-bold text-sm tracking-wide shadow-md transition-all active:scale-98 flex items-center gap-2"
-                  >
-                    Compile Inspection Report
-                    <ArrowRight className="w-4 h-4" />
-                  </button>
+                  <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto justify-end">
+                    {nextCup && (
+                      <button
+                        type="button"
+                        onClick={() => setActiveTabId(nextCup.cupId)}
+                        className={`px-5 py-2.5 rounded font-bold text-sm tracking-wide shadow-md transition-all active:scale-98 flex items-center justify-center gap-2 w-full sm:w-auto ${
+                          isCurrentCupComplete
+                            ? 'bg-emerald-600 hover:bg-emerald-500 text-white ring-2 ring-emerald-100'
+                            : 'bg-white hover:bg-slate-50 text-slate-700 border border-slate-200'
+                        }`}
+                      >
+                        Next Cup ({nextCup.cupName})
+                        <ArrowRight className="w-4 h-4" />
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => setViewMode('report')}
+                      className="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded font-bold text-sm tracking-wide shadow-md transition-all active:scale-98 flex items-center justify-center gap-2 w-full sm:w-auto"
+                    >
+                      Compile Inspection Report
+                      <ArrowRight className="w-4 h-4" />
+                    </button>
+                  </div>
                 </div>
               </div>
 
